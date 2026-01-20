@@ -1,6 +1,8 @@
 services:
   fastapi-backend:
     build: .
+    labels:
+      - com.centurylinklabs.watchtower.enable=false
     container_name: archon-fastapi-api
     ports:
       - "5000:5000"
