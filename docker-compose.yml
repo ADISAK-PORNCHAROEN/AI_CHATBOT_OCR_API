@@ -1,0 +1,25 @@
+services:
+  fastapi-backend:
+    build: .
+    container_name: archon-fastapi-api
+    ports:
+      - "5000:5000"
+    environment:
+      - TYPHOON_BASE_URL=${TYPHOON_BASE_URL}
+      - TYPHOON_API_KEY=${TYPHOON_API_KEY}
+      - TYPHOON_OCR_MODEL=${TYPHOON_OCR_MODEL}
+      - TYPHOON_MODEL=${TYPHOON_MODEL}
+      - SECRET_KEY=${SECRET_KEY}
+      - DB_HOST=archon-db 
+      - DB_NAME=${DB_NAME}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_PORT=${DB_PORT:-5432}
+      - PYTHONUTF8=1
+    networks:
+      - postgres_archon-network
+    restart: always
+
+networks:
+  postgres_archon-network:
+    external: true
