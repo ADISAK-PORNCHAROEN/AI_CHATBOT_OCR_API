@@ -61,69 +61,79 @@ def query_documents(query, k=5):
 def generate_response(query_text):
     start = time.time()
 
-    # 1. ค้นหาข้อมูล (จะได้ทั้งแบบที่เกี่ยวข้อง และแบบล่าสุดมาปนกัน)
     retrievend_docs = query_documents(query_text, 5)
     
-    # === [จุดแก้ไขสำคัญ] จัดรูปแบบ Context ให้ AI แยกแยะได้ ===
-    context_list = []
-    seen_ids = set() # เอาไว้กันข้อมูลซ้ำ
-    
-    # เราจะเรียงลำดับใหม่ ให้ข้อมูลล่าสุด (999) ไปอยู่ล่างสุดเสมอ เพื่อให้น้ำหนักความสำคัญ
-    # แยกเป็น 2 กองก่อน
-    latest_docs = []
-    normal_docs = []
+    # === [จุดแก้ไข Logic] ===
+    # 1. หา ID ของไฟล์ล่าสุดก่อน (ตัวที่มี Score 999)
+    latest_doc_id = None
+    for doc in retrievend_docs:
+        if doc[1] == 999: # เช็คจาก Score ที่เรามาร์คไว้
+            latest_doc_id = doc[2]
+            break
+            
+    # 2. จัดเตรียม Context
+    seen_ids = set()
+    latest_docs_text = ""
+    normal_docs_list = []
 
     for doc in retrievend_docs:
         content = doc[0]
         score = doc[1]
         doc_id = doc[2]
         
-        # ถ้าเจอ ID ซ้ำ ให้ข้าม (เช่น ไฟล์ล่าสุด ดันไปตรงกับผลค้นหาด้วย)
-        if doc_id in seen_ids:
-            continue
+        if doc_id in seen_ids: continue
         seen_ids.add(doc_id)
         
-        # เช็คว่าเป็นตัวแถม (ล่าสุด) หรือตัวค้นหาปกติ
-        if score == 999:
-            # นี่คือตัวล่าสุดที่เรา Force มา
-            latest_docs.append(f"[ข้อมูลเอกสารล่าสุดที่เพิ่งอัปโหลด (ID: {doc_id})]:\n{content}")
+        # เงื่อนไขใหม่: ถ้า ID ตรงกับ latest_doc_id ให้ถือว่าเป็นล่าสุดเสมอ 
+        # (ไม่ว่าจะเจอในรอบ Search หรือรอบ 999 ก็ตาม)
+        if doc_id == latest_doc_id:
+            latest_docs_text = f"--- [ เอกสารล่าสุดที่เพิ่งอัปโหลด (ID: {doc_id}) ] ---\n{content}\n--------------------------------------------------"
         else:
-            # นี่คือผลการค้นหาปกติ
-            normal_docs.append(f"[ข้อมูลอ้างอิงส่วนที่ {len(normal_docs)+1}]:\n{content}")
+            normal_docs_list.append(f"[ข้อมูลอ้างอิง ID: {doc_id}]:\n{content}")
 
-    # รวมร่าง: เอาผลค้นหาขึ้นก่อน แล้วตบท้ายด้วยไฟล์ล่าสุด (Recency Bias ช่วยให้ AI สนใจอันล่างมากกว่านิดหน่อย)
-    full_context_list = normal_docs + latest_docs
-    context = "\n\n--------------------------------\n\n".join(full_context_list)
-    # ========================================================
+    # รวมร่าง
+    normal_context = "\n\n".join(normal_docs_list)
+    # เอา Latest ไว้ล่างสุดเสมอ
+    final_context = f"{normal_context}\n\n{latest_docs_text}"
 
-    # 2. สร้าง Prompt (เพิ่มคำสั่งให้สนใจป้ายกำกับ)
+    # === [DEBUG] เช็คว่าป้ายล่าสุดมาหรือยัง ===
+    # print(f"\n📢 DEBUG PROMPT:\n{final_context}\n")
+
     prompt = f"""
-    ข้อมูลอ้างอิง:
-    {context}
+    คุณคือผู้ช่วย AI อัจฉริยะที่มีหน้าที่วิเคราะห์เอกสาร ข้อมูลข้างล่างนี้คือเนื้อหาจากเอกสารในระบบ:
+
+    {final_context}
     
-    --------------------------------
+    ==================================================
+    คำถามของผู้ใช้: "{query_text}"
+    ==================================================
     
-    คำถาม: {query_text}
+    คำสั่ง (System Instructions):
+    1. **กรณีคำถามเกี่ยวกับ "ไฟล์ล่าสุด", "ไฟล์ที่เพิ่งส่ง", "อันนี้คืออะไร":**
+       - ให้คุณมองไปที่ส่วน "--- [ เอกสารล่าสุดที่เพิ่งอัปโหลด ] ---" เป็นอันดับแรกทันที และยึดข้อมูลในส่วนนี้เป็นคำตอบหลัก
+       - ห้ามตอบว่า "ไม่พบข้อมูล" ถ้ารายละเอียดมีอยู่ในส่วนเอกสารล่าสุด
+       - ให้วิเคราะห์เนื้อหาในส่วนนั้น แล้วสรุปว่ามันคือเอกสารประเภทอะไร
+       - **ห้าม** พูดถึงรหัสเอกสาร, ID, หรือลำดับที่ของข้อมูลในคำตอบ ให้ตอบเฉพาะเนื้อหา
     
-    คำสั่ง:
-    1. หากคำถามถามว่า "ไฟล์คืออะไร" หรือ "ประเภทเอกสารคืออะไร" ให้คุณวิเคราะห์จากเนื้อหาใน [ข้อมูลเอกสารล่าสุด] แล้วสรุปประเภทของเอกสาร (เช่น Boarding Pass, ใบเสร็จ, สัญญา) ตามความเข้าใจของคุณได้เลย
-    2. สำหรับรายละเอียดอื่นๆ (เช่น ชื่อ, ราคา, วันที่) ต้องตอบตามข้อมูลที่มีในเอกสารเท่านั้น ห้ามกุข้อมูลขึ้นมาเอง
-    3. หากคำถามเกี่ยวกับ "ไฟล์ล่าสุด" ให้ยึดข้อมูลในส่วน [ข้อมูลเอกสารล่าสุด] เป็นคำตอบหลัก
-    4. ตอบเป็นภาษาไทย
+    2. **กรณีคำถามเจาะจงเนื้อหาอื่นๆ:**
+       - ให้ค้นหาคำตอบจาก [ข้อมูลอ้างอิง] ทั้งหมดที่ให้ไป
+    
+    3. **การตอบ:**
+       - ตอบเป็นภาษาไทยที่เข้าใจง่าย กระชับ และตรงประเด็น
     """
     
-    model_name = os.getenv("TYPHOON_MODEL")
-    print(f"🤖 Generating response using model: {model_name}")
+    model_name = os.getenv("TYPHOON_MODEL", "typhoon-v2.5-30b-a3b-instruct")
+    # print(f"🤖 Generating response using model: {model_name}")
 
     try:
         response = client.chat.completions.create(
             model=model_name,
             messages=[
-                {"role": "system", "content": "คุณชื่อ Typhoon ผู้ช่วยอัจฉริยะที่สามารถแยกแยะข้อมูลเก่าและข้อมูลล่าสุดได้"},
+                {"role": "system", "content": "คุณเป็นผู้เชี่ยวชาญด้านการวิเคราะห์และสรุปความข้อมูลจากเอกสาร"},
                 {"role": "user", "content": prompt}
             ],
-            max_tokens=4096, 
-            temperature=0.3, 
+            max_tokens=4096,
+            temperature=0.3,
             top_p=0.9,
         )
 
