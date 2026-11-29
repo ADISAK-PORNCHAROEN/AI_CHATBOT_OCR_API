@@ -17,9 +17,9 @@ services:
       - DB_PORT=${DB_PORT:-5432}
       - PYTHONUTF8=1
     networks:
-      - postgres_archon-network
+      - postgres_archon_postgres_network
     restart: always
 
 networks:
-  postgres_archon-network:
+  postgres_archon_postgres_network:
     external: true
