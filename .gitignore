@@ -41,6 +41,9 @@ Thumbs.db
 *.db
 *.sqlite3
 
+# Graphify generated output
+graphify-out/
+
 # Temporary files
 *.tmp
 *.temp

@@ -1,10 +1,11 @@
 import os
 import time
 import shutil
-from multiprocessing.dummy import Pool as ThreadPool
+import asyncio
 from fastapi import UploadFile, HTTPException
-from helpers.helper import allowed_file, clean_markdown, get_pdf_page_count, secure_filename
-from helpers.embedding import add_documents, generate_response, process_document
+from helpers.helper import allowed_file, clean_markdown, secure_filename
+from helpers.embedding import add_documents, generate_response
+from helpers.ocr_client import OCRClient, OCRServiceError
 from config import UPLOAD_FOLDER # แนะนำให้ import จาก config file ตรงๆ
 
 class ChatService:
@@ -36,37 +37,13 @@ class ChatService:
             finally:
                 file.file.close() # สำคัญมาก! ต้องปิดไฟล์เสมอ
 
-            # 2. เริ่มกระบวนการ OCR (Logic เดิม)
             try:
-                total_pages = get_pdf_page_count(save_path)
-                print("📄 จำนวนหน้าทั้งหมด:", total_pages)
+                combined_context = await asyncio.to_thread(
+                    OCRClient().extract_text, save_path, filename
+                )
+                if not combined_context.strip():
+                    raise OCRServiceError("OCR service returned no readable text")
 
-                # ฟังก์ชันสำหรับรันใน Thread (เหมือนเดิม)
-                def process_page_wrapper(page_count):
-                    try:
-                        TASK_TYPE = "default"
-                        PAGE_NUMBER = page_count + 1
-                        # หมายเหตุ: process_document เป็น CPU bound 
-                        # การรันใน ThreadPool ถือว่าโอเคแล้วสำหรับ MVP
-                        result = process_document(save_path, TASK_TYPE, PAGE_NUMBER)
-                        cleanResult = clean_markdown(result)
-                        print(f"✅ เสร็จแล้วหน้า {page_count + 1}")
-                        return cleanResult
-                    except Exception as e:
-                        print(f"❌ Error หน้า {page_count + 1}: {e}")
-                        return ""
-
-                # ใช้ ThreadPool เพื่อรัน OCR หลายหน้าพร้อมกัน
-                pool_size = min(3, total_pages)
-                with ThreadPool(pool_size) as pool:
-                    # map เป็น blocking แต่เนื่องจากเราอยู่ใน async def
-                    # มันอาจจะ block event loop ได้ ถ้างานหนักมาก 
-                    # แต่สำหรับเคสนี้ใช้ logic เดิมไปก่อนได้ครับ
-                    all_result = pool.map(process_page_wrapper, range(total_pages))
-
-                combined_context = "\n".join(filter(None, all_result))
-                
-                # เพิ่มลง Embedding
                 add_documents(combined_context)
 
                 # ตอบคำถาม
@@ -83,10 +60,9 @@ class ChatService:
                 }
 
             except Exception as e:
-                # ลบไฟล์ทิ้งถ้า error (Best Practice)
                 if os.path.exists(save_path):
                     os.remove(save_path)
-                raise HTTPException(status_code=500, detail=str(e))
+                raise HTTPException(status_code=500, detail=str(e)) from e
 
         # กรณีที่ 2: มีแค่คำถาม (ไม่มีไฟล์)
         elif question:

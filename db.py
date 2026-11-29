@@ -18,10 +18,13 @@ conn = getConnection()
 
 cur = conn.cursor()
 cur.execute("""
-CREATE TABLE IF NOT EXISTS documents (
+CREATE SCHEMA IF NOT EXISTS chat
+""")
+cur.execute("""
+CREATE TABLE IF NOT EXISTS chat.documents (
     id SERIAL PRIMARY KEY,
     content TEXT,
-    embedding vector(1024)
+    embedding public.vector(1024)
 )            
 """)
 conn.commit()
