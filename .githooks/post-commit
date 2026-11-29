@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# Refresh the local Graphify index after a successful Git commit.
+if ! command -v graphify >/dev/null 2>&1; then
+    printf '%s\n' 'Graphify update skipped: the Graphify CLI is not installed or not on PATH.' >&2
+    exit 0
+fi
+
+if [ ! -f graphify-out/graph.json ]; then
+    printf '%s\n' 'Graphify update skipped: no graphify-out/graph.json exists yet; build the initial graph from an agent session first.' >&2
+    exit 0
+fi
+
+# A Git hook has no host agent for semantic extraction. Keep unattended runs
+# local by preventing Graphify from using ambient Gemini credentials.
+unset GEMINI_API_KEY GOOGLE_API_KEY
+
+if graphify . --update; then
+    printf '%s\n' 'Graphify index updated.'
+else
+    status=$?
+    printf 'Graphify update failed with exit code %s; the commit is already complete.\n' "$status" >&2
+fi
+
+# post-commit runs after Git has created the commit; Graphify failure must not
+# make the completed commit appear to have failed.
+exit 0

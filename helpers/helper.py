@@ -1,7 +1,6 @@
 import re
-import fitz
 
-ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg'}
+ALLOWED_EXTENSIONS = {'pdf', 'png', 'jpg', 'jpeg'}
     
 def clean_markdown(md_text):
     """
@@ -18,13 +17,6 @@ def allowed_file(filename):
     return '.' in filename and \
         filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
         
-def get_pdf_page_count(file_path):
-    doc = fitz.open(file_path)
-    page_count = doc.page_count
-    doc.close()
-    return page_count
-
-import re
 import os
 import unicodedata
 

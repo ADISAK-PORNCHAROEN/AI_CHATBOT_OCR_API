@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "scope": "project-only",
+  "projectInstallRoot": ".agents/skills",
+  "standardCatalog": {
+    "skillNames": [
+      "test-engineering",
+      "security-review",
+      "graphify",
+      "hook-management",
+      "impeccable"
+    ],
+    "source": "ai-project-foundation bundled assets/project-skills/manifest.json",
+    "count": 5,
+    "sourceSha256": "26841464e92ad6eb9c7d750f1f0870dfc3cec1ec3b0b7e8ad7de3c312995e8d6"
+  },
+  "selectedStandardSkillCount": 4,
+  "requiredSkills": [
+    "test-engineering",
+    "security-review",
+    "graphify",
+    "hook-management"
+  ],
+  "skillPaths": [
+    ".agents/skills/test-engineering",
+    ".agents/skills/security-review",
+    ".agents/skills/graphify",
+    ".agents/skills/hook-management"
+  ],
+  "skillInventory": [
+    {
+      "name": "test-engineering",
+      "scope": "project",
+      "source": "ai-project-foundation bundled project-skill asset snapshot",
+      "sourceRevision": "asset-snapshot-sha256:48ab7a5135418971cc6e79b2bdc61e35008cde8c4fe7d1b99d7f5a57c0dd4bb5",
+      "sourceFileCount": 2,
+      "sourceInventorySha256": "48ab7a5135418971cc6e79b2bdc61e35008cde8c4fe7d1b99d7f5a57c0dd4bb5",
+      "sourceFileHashes": {
+        "SKILL.md": "ca81a831827d9d90e4a5b33112468501b74e0b8dddd30b2783753c85ea7dac58",
+        "references/testing-contract.md": "b8a32e1b63754c15d5d5dc829384956e8a2246e7c8c8f0e752f0eddec57f586a"
+      },
+      "path": ".agents/skills/test-engineering",
+      "invocationPolicy": "On behavior changes and test authoring",
+      "requiredResources": [
+        "SKILL.md",
+        "references/testing-contract.md"
+      ],
+      "installed": true,
+      "installedFileCount": 2,
+      "installedInventorySha256": "803557360aab027347bcc83604494101f07841973e9a81b91330d0b89af1e27b",
+      "installedFileHashes": {
+        "SKILL.md": "ca81a831827d9d90e4a5b33112468501b74e0b8dddd30b2783753c85ea7dac58",
+        "references/testing-contract.md": "6e452f6626b9747f85afc0ebbb45f0ce4fa4b638a36751690ecbb9357220eadb"
+      },
+      "missingFiles": [],
+      "changedFiles": [
+        "references/testing-contract.md"
+      ],
+      "addedFiles": [],
+      "approvedChanges": [
+        {
+          "path": "references/testing-contract.md",
+          "reason": "Map actual API/file/provider/database boundaries, record the absent test runner and owner-approved acceptance, and keep runtime dependency guidance aligned with pyproject.toml and uv.lock."
+        }
+      ],
+      "inventoryVerified": true,
+      "discoverable": "supported project-local path configured; loading in a new target Codex session not observed",
+      "hostDiscoveryVerified": false,
+      "invoked": false
+    },
+    {
+      "name": "security-review",
+      "scope": "project",
+      "source": "ai-project-foundation bundled project-skill asset snapshot",
+      "sourceRevision": "asset-snapshot-sha256:fd361917704ead6725794dea94fc08def2916ca5c8a561a9517192f7a4821d8a",
+      "sourceFileCount": 2,
+      "sourceInventorySha256": "fd361917704ead6725794dea94fc08def2916ca5c8a561a9517192f7a4821d8a",
+      "sourceFileHashes": {
+        "SKILL.md": "a0736ddd5092e5cbe3370df06c417a9af8e4b40be4328f3176e986bc946f5cad",
+        "references/review-contract.md": "a662ad64da789c1765fc4ece9b7de04a0fdb46861d0de5f34f91c8338a8d478b"
+      },
+      "path": ".agents/skills/security-review",
+      "invocationPolicy": "On application-code, dependency, security-configuration, executable-configuration, or CI changes",
+      "requiredResources": [
+        "SKILL.md",
+        "references/review-contract.md"
+      ],
+      "installed": true,
+      "installedFileCount": 2,
+      "installedInventorySha256": "626426532c42aaf6902f77ee3641003c587440c06ccf4e17b98fcb3e44ecec1c",
+      "installedFileHashes": {
+        "SKILL.md": "a0736ddd5092e5cbe3370df06c417a9af8e4b40be4328f3176e986bc946f5cad",
+        "references/review-contract.md": "81f776dca27e073d209ccef13a97d5f1c05c5e308303720996cbf3ca5442cf1b"
+      },
+      "missingFiles": [],
+      "changedFiles": [
+        "references/review-contract.md"
+      ],
+      "addedFiles": [],
+      "approvedChanges": [
+        {
+          "path": "references/review-contract.md",
+          "reason": "Map review sources and methods to observed project trust boundaries, update dependency-source guidance for pyproject.toml and uv.lock, record the failed ASVS source read, and avoid implying a scan."
+        }
+      ],
+      "inventoryVerified": true,
+      "discoverable": "supported project-local path configured; loading in a new target Codex session not observed",
+      "hostDiscoveryVerified": false,
+      "invoked": false
+    },
+    {
+      "name": "graphify",
+      "scope": "project",
+      "source": "ai-project-foundation bundled project-skill asset snapshot",
+      "sourceRevision": "asset-snapshot-sha256:aab00021382bf9fa662577f3db7605d38269edc8aa9f690d80a47176cd34ccd7; Graphify v0.9.80 @ 6478eb71237c86ee5fb6a35c702835e987ca445d",
+      "sourceFileCount": 12,
+      "sourceInventorySha256": "aab00021382bf9fa662577f3db7605d38269edc8aa9f690d80a47176cd34ccd7",
+      "sourceFileHashes": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "LICENSE-MIT": "36ecff6bbb97aca1be64e95f42538cf796adde5864edac583e620643c096931a",
+        "NOTICE": "3448ea175bba09f6fed8a743000139fb4c7112de83f164355b5540b158576621",
+        "SKILL.md": "b3a972b51476845f0ea6098e0e6834a47216dc98cc6cae9b52c1a6702ac2f806",
+        "references/add-watch.md": "1e77351815547334c7e030f018dba513b303d397bf73d11fac47df03ace3b3f4",
+        "references/exports.md": "ee47fae477f106d8aed38798c58493b5a7f060a0d9d2581ce6132302827bc14b",
+        "references/extraction-spec.md": "32d7decad42d58129c6694ea4e4ce1f72a531bc5161827d2095787e9448735e9",
+        "references/github-and-merge.md": "e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b",
+        "references/hooks.md": "61ee2ccad8fc48a0517436b7ffe8d93668297e6620a74db99391134c47cac541",
+        "references/query.md": "fff704f338d5f1df08b11d6a8c090d5043d6e65457645779adc5fa72c161432f",
+        "references/transcribe.md": "676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c",
+        "references/update.md": "1232369e19e1f44d32b476ee3c0cbef7754ece56e2ca9363ee124b1c34e65449"
+      },
+      "path": ".agents/skills/graphify",
+      "invocationPolicy": "Use for codebase/content discovery when relevant; CLI availability is separate",
+      "requiredResources": [
+        "SKILL.md",
+        "references/add-watch.md",
+        "references/exports.md",
+        "references/extraction-spec.md",
+        "references/github-and-merge.md",
+        "references/hooks.md",
+        "references/query.md",
+        "references/transcribe.md",
+        "references/update.md",
+        "LICENSE",
+        "LICENSE-MIT",
+        "NOTICE"
+      ],
+      "installed": true,
+      "installedFileCount": 12,
+      "installedInventorySha256": "aab00021382bf9fa662577f3db7605d38269edc8aa9f690d80a47176cd34ccd7",
+      "installedFileHashes": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "LICENSE-MIT": "36ecff6bbb97aca1be64e95f42538cf796adde5864edac583e620643c096931a",
+        "NOTICE": "3448ea175bba09f6fed8a743000139fb4c7112de83f164355b5540b158576621",
+        "SKILL.md": "b3a972b51476845f0ea6098e0e6834a47216dc98cc6cae9b52c1a6702ac2f806",
+        "references/add-watch.md": "1e77351815547334c7e030f018dba513b303d397bf73d11fac47df03ace3b3f4",
+        "references/exports.md": "ee47fae477f106d8aed38798c58493b5a7f060a0d9d2581ce6132302827bc14b",
+        "references/extraction-spec.md": "32d7decad42d58129c6694ea4e4ce1f72a531bc5161827d2095787e9448735e9",
+        "references/github-and-merge.md": "e5ebd90c7686f50363ff7a535556bc2f596d4c47ec1e6c8b95e11e36a0dfea2b",
+        "references/hooks.md": "61ee2ccad8fc48a0517436b7ffe8d93668297e6620a74db99391134c47cac541",
+        "references/query.md": "fff704f338d5f1df08b11d6a8c090d5043d6e65457645779adc5fa72c161432f",
+        "references/transcribe.md": "676a1e39aa6d43cdfcc416ec56616e36f7bad74066a82bd33a9485515b9a865c",
+        "references/update.md": "1232369e19e1f44d32b476ee3c0cbef7754ece56e2ca9363ee124b1c34e65449"
+      },
+      "missingFiles": [],
+      "changedFiles": [],
+      "addedFiles": [],
+      "approvedChanges": [],
+      "inventoryVerified": true,
+      "discoverable": "supported project-local path configured; loading in a new target Codex session not observed",
+      "hostDiscoveryVerified": false,
+      "invoked": false,
+      "upstreamSourceRevision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
+      "cliAvailable": false
+    },
+    {
+      "name": "hook-management",
+      "scope": "project",
+      "source": "ai-project-foundation bundled project-skill asset snapshot",
+      "sourceRevision": "asset-snapshot-sha256:01e66efa463c5fff70ccf3b1eee3cfc741b693de6de574d9c2dc2f91a18fd10b",
+      "sourceFileCount": 2,
+      "sourceInventorySha256": "01e66efa463c5fff70ccf3b1eee3cfc741b693de6de574d9c2dc2f91a18fd10b",
+      "sourceFileHashes": {
+        "SKILL.md": "45a0dc4cfce8c0475efc498cd59510618249c10518ad2c76164797d910ac9ed4",
+        "references/hook-change-contract.md": "07a4283e8529d3e301cecd0c894949ed1c9eed0137d4372f7ab2df0c463eeff0"
+      },
+      "path": ".agents/skills/hook-management",
+      "invocationPolicy": "Only when the user requests hook inspection, configuration, migration, or removal",
+      "requiredResources": [
+        "SKILL.md",
+        "references/hook-change-contract.md"
+      ],
+      "installed": true,
+      "installedFileCount": 2,
+      "installedInventorySha256": "4c5df4a5d2f2d9dd28e3c8cae3e26dd0180b23a15332f1689cffb2f3a6a94f86",
+      "installedFileHashes": {
+        "SKILL.md": "a68eadc3b2337377f2c74becb0d5bb53396cccef0d383d74ef578d81ff05d87d",
+        "references/hook-change-contract.md": "856d54296fed34388636031cb6ebbf5a1d797329f819882d8c83b34d02564353"
+      },
+      "missingFiles": [],
+      "changedFiles": [
+        "references/hook-change-contract.md",
+        "SKILL.md"
+      ],
+      "addedFiles": [],
+      "approvedChanges": [
+        {
+          "path": "SKILL.md",
+          "reason": "Remove instructions to preserve an Impeccable package that the user explicitly excluded."
+        },
+        {
+          "path": "references/hook-change-contract.md",
+          "reason": "Mark the Impeccable detector route unavailable/excluded and remove the stale local resource dependency."
+        }
+      ],
+      "inventoryVerified": true,
+      "discoverable": "supported project-local path configured; loading in a new target Codex session not observed",
+      "hostDiscoveryVerified": false,
+      "invoked": false
+    }
+  ],
+  "exclusions": [
+    {
+      "installed": false,
+      "hostGlobalInstallationChanged": false,
+      "reason": "Explicitly excluded by the user.",
+      "path": ".agents/skills/impeccable",
+      "removedDuringSetup": false,
+      "scope": "project",
+      "preSetupState": "project-local skill directory absent",
+      "name": "impeccable"
+    }
+  ],
+  "documents": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "PRODUCT.md",
+    "CONTEXT.md",
+    "DESIGN.md",
+    "SECURITY.md",
+    "docs/ARCHITECTURE.md",
+    "docs/API.md",
+    "docs/SCHEMA.md",
+    "docs/TESTING.md",
+    "docs/SECURITY-MODEL.md",
+    "docs/agents/tools.md",
+    "docs/AI-FOUNDATION-REPORT.md",
+    "docs/agents/document-delivery.md",
+    "docs/agents/skills-checklist.md",
+    ".agents/skills/test-engineering/SKILL.md",
+    ".agents/skills/test-engineering/references/testing-contract.md",
+    ".agents/skills/security-review/SKILL.md",
+    ".agents/skills/security-review/references/review-contract.md",
+    ".agents/skills/graphify/SKILL.md",
+    ".agents/skills/hook-management/SKILL.md",
+    ".agents/skills/hook-management/references/hook-change-contract.md"
+  ],
+  "instructions": {
+    "guide": "AGENTS.md",
+    "mode": "created",
+    "format": "foundation-v1",
+    "bridge": "CLAUDE.md",
+    "managedBlocks": [],
+    "archives": [],
+    "historyIndex": null
+  },
+  "skillChecklist": "docs/agents/skills-checklist.md",
+  "discoveryEvidence": "Codex skill installation documentation identifies .agents/skills/ as the current-project path; new-session loading was not observed: https://developers.openai.com/api/reference/cli",
+  "setupSourceRevision": "2f909fa959b821f8ba8029732271b9b3f77a9aac"
+}
